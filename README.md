@@ -20,3 +20,6 @@ Copy `Menucentering.asi` into the game's `plugins` folder.
 ## Building
 Needs Visual Studio with the v143 toolset and [plugin-sdk](https://github.com/DK22Pac/plugin-sdk), with the `PLUGIN_SDK_DIR` environment variable set and the GTA IV libraries built.
 Open `Menucentering.slnx` and build for x86. Before building Release, change `OutDir` in `Menucentering.vcxproj` to your own `plugins` folder.
+
+## Credits
+Developed with Claude (Anthropic), which wrote most of the code.

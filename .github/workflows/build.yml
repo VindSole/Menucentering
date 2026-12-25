@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022 # Visual Studio 2022, v143 toolset
+    env:
+      PLUGIN_SDK_DIR: ${{ github.workspace }}\plugin-sdk
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Checkout plugin-sdk
+        uses: actions/checkout@v6
+        with:
+          repository: DK22Pac/plugin-sdk
+          ref: 15f15b60bbf74c106e1b496ff92c98764abf4605
+          path: plugin-sdk
+
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Build plugin-sdk GTA IV library
+        shell: cmd
+        run: |
+          "%PLUGIN_SDK_DIR%\tools\premake\premake5.exe" vs2022 --file="%PLUGIN_SDK_DIR%\tools\premake\premake5.lua" || exit /b 1
+          msbuild "%PLUGIN_SDK_DIR%\plugin_IV\Plugin_IV.vcxproj" /p:Configuration=Release /p:Platform=Win32 /m /v:minimal
+
+      - name: Build Menucentering
+        shell: cmd
+        run: msbuild Menucentering.vcxproj /p:Configuration=Release /p:Platform=Win32 /v:minimal
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Menucentering
+          path: output/release/Menucentering.asi
+          if-no-files-found: error

@@ -31,7 +31,7 @@
   </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <OutDir>$(ProjectDir)output\debug\</OutDir>
-    <IntDir>$(ProjectDir)output\obj$1\</IntDir>
+    <IntDir>$(ProjectDir)output\obj\$(Configuration)\</IntDir>
     <TargetExt>.asi</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
@@ -46,7 +46,7 @@
   </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <OutDir>E:\Games\Grand Theft Auto IV\plugins\</OutDir>
-    <IntDir>$(ProjectDir)output\obj$1\</IntDir>
+    <IntDir>$(ProjectDir)output\obj\$(Configuration)\</IntDir>
     <TargetExt>.asi</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">

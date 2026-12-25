@@ -45,7 +45,8 @@
     </Link>
   </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
-    <OutDir>E:\Games\Grand Theft Auto IV\plugins\</OutDir>
+    <OutDir Condition="'$(GTA_IV_DIR)'!=''">$(GTA_IV_DIR)\plugins\</OutDir>
+    <OutDir Condition="'$(GTA_IV_DIR)'==''">$(ProjectDir)output\release\</OutDir>
     <IntDir>$(ProjectDir)output\obj\$(Configuration)\</IntDir>
     <TargetExt>.asi</TargetExt>
   </PropertyGroup>
